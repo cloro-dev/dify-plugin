@@ -1,6 +1,6 @@
 """Calls to the cloro API and conversion of its responses to tool output.
 
-The provider and the six tools share this module. A tool file must hold
+The provider and the seven tools share this module. A tool file must hold
 only one Tool subclass, so the shared code is here and not in tools/.
 """
 
@@ -9,7 +9,7 @@ from typing import Any
 import requests
 
 API_BASE = "https://api.cloro.dev"
-USER_AGENT = "cloro-dify-plugin/0.1.2"
+USER_AGENT = "cloro-dify-plugin/0.2.0"
 
 # Seconds to wait for cloro. A sync AI answer can take some minutes, so the
 # answer timeout is near the plugin limit (MAX_REQUEST_TIMEOUT in main.py).
@@ -138,7 +138,7 @@ def answer_sources(result: dict) -> list[dict]:
 
 
 def answer_output(result: dict) -> dict:
-    """Output of the ChatGPT, Google AI Mode, Gemini and Bing AI Mode tools."""
+    """Output of the ChatGPT, Google AI Mode, Gemini, Bing AI Mode and Meta AI tools."""
     return {
         "text": result.get("text") or "",
         "markdown": result.get("markdown") or "",
@@ -192,7 +192,7 @@ def search_output(result: dict) -> dict:
 
 
 def ask(api_key: Any, engine: str, params: dict) -> dict:
-    """Send a prompt to chatgpt, aimode, gemini or bing/aimode. Return the tool's JSON output."""
+    """Send a prompt to chatgpt, aimode, gemini, bing/aimode or meta-ai. Return the tool's JSON output."""
     prompt = required_text(params, "prompt", "Prompt")
     country = country_code(params)
     body = {"prompt": prompt, "country": country, "include": {"markdown": True}}

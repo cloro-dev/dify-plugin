@@ -1,11 +1,12 @@
 # cloro for Dify
 
-cloro is the API for AI answers. This plugin adds six tools from [cloro](https://cloro.dev?utm_source=dify-plugins&utm_medium=byok) to Dify agents, chatflows and workflows:
+cloro is the API for AI answers. This plugin adds seven tools from [cloro](https://cloro.dev?utm_source=dify-plugins&utm_medium=byok) to Dify agents, chatflows and workflows:
 
 - **ChatGPT Answer**: the answer that ChatGPT gives to a prompt, with the sources that it cites.
 - **Google AI Mode Answer**: the answer that Google AI Mode gives to a prompt, with its sources.
 - **Gemini Answer**: the answer that Gemini gives to a prompt, with its sources.
 - **Bing AI Mode Answer**: the answer that Bing AI Mode gives to a prompt, with its sources.
+- **Meta AI Answer**: the answer that Meta AI gives to a prompt, with its sources.
 - **Google Search**: the Google organic results and ads for a query. As an option, the tool also gets the Google AI Overview text and its sources.
 - **Bing Search**: the Bing organic results and ads for a query. As an option, the tool also gets the text of the Bing AI Overview (the AI summary at the top of the results page) and its sources.
 
@@ -29,11 +30,13 @@ Contact: info@cloro.dev
 | Google AI Mode Answer | Prompt, Country | 6 |
 | Gemini Answer | Prompt, Country | 6 |
 | Bing AI Mode Answer | Prompt, Country | 6 |
+| Meta AI Answer | Prompt, Country | 6 |
 | Google Search | Query, Country, Include AI Overview | 5, or 7 with the AI Overview |
 | Bing Search | Query, Country, Include AI Overview | 5, or 7 with the AI Overview |
 
 - **Prompt** of the Bing AI Mode tool and **Query** of the Bing Search tool can have a maximum of 3,500 characters after URL encoding, and fewer for non-Latin scripts. cloro rejects a longer text with error 400.
-- **Country** is a two-letter country code, for example `US`, `GB` or `DE`. The default is `US`. The Bing tools do not support `CN`, `KR` and `RU`.
+- **Country** is a two-letter country code, for example `US`, `GB` or `DE`. The default is `US`. The Bing tools do not support `CN`, `KR` and `RU`. The Meta AI tool does not support `CN` and `RU`.
+- Meta AI gives no answer to some "best X" product prompts. The Meta AI tool then stops with a cloro error, and a retry does not help.
 - **Include AI Overview** is a setting of the Google Search and Bing Search tools. Google and Bing do not show an AI Overview for all queries. When there is no AI Overview, the AI Overview text is empty.
 
 The credit counts are for the synchronous API, which these tools use. Source: [cloro pricing by provider](https://cloro.dev/docs/guides/providers?utm_source=dify-plugins&utm_medium=byok).
