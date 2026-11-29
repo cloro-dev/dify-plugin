@@ -16,6 +16,7 @@ from tools.bing_search import CloroBingSearchTool
 from tools.chatgpt import CloroChatGPTTool
 from tools.gemini import CloroGeminiTool
 from tools.google_search import CloroGoogleSearchTool
+from tools.meta_ai import CloroMetaAITool
 
 KEY = "test-key-not-real"
 
@@ -73,6 +74,7 @@ def test_network_error_has_a_clear_message(http):
         (CloroAIModeTool, "aimode"),
         (CloroGeminiTool, "gemini"),
         (CloroBingAIModeTool, "bing/aimode"),
+        (CloroMetaAITool, "meta-ai"),
     ],
 )
 def test_answer_tools_return_text_and_sources(http, tool_cls, engine):
@@ -356,7 +358,7 @@ def test_manifest_and_tool_files_agree():
 
 
 def test_no_promoted_engines_outside_scope():
-    # Only ChatGPT, Google AI Mode, Gemini, Bing AI Mode, Google Search and Bing Search are in this plugin.
+    # Only ChatGPT, Google AI Mode, Gemini, Bing AI Mode, Meta AI, Google Search and Bing Search are in this plugin.
     # "Copilot Search in Bing" is the other name of Bing AI Mode, so it is allowed.
     names = ("perplexity", "copilot", "grok")
     for path in ROOT.rglob("*"):
