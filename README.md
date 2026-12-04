@@ -18,7 +18,7 @@ Contact: info@cloro.dev
 ## Setup
 
 1. Install **cloro** from the Dify Marketplace.
-2. Create a cloro account and an API key at https://dashboard.cloro.dev/api-keys?utm_source=dify-plugins&utm_medium=byok. The free plan has 500 credits a month.
+2. Create a cloro account and an API key at https://dashboard.cloro.dev/api-keys?utm_source=dify-plugins&utm_medium=byok. The free plan has up to 3,000 credits a month.
 3. In Dify, open **Tools**, select **cloro**, click **Authorize** and paste the API key. The plugin checks the key with `GET /v1/credits`, which costs no credits.
 4. Add the tools that you need to an agent, a chatflow or a workflow.
 
