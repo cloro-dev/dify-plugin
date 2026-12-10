@@ -1,6 +1,6 @@
 # cloro for Dify
 
-cloro is the API for AI answers. This plugin adds seven tools from [cloro](https://cloro.dev?utm_source=dify-plugins&utm_medium=byok) to Dify agents, chatflows and workflows:
+cloro is the API for AI answers. This plugin adds seven tools from [cloro](https://cloro.com?utm_source=dify-plugins&utm_medium=byok) to Dify agents, chatflows and workflows:
 
 - **ChatGPT Answer**: the answer that ChatGPT gives to a prompt, with the sources that it cites.
 - **Google AI Mode Answer**: the answer that Google AI Mode gives to a prompt, with its sources.
@@ -18,7 +18,7 @@ Contact: info@cloro.dev
 ## Setup
 
 1. Install **cloro** from the Dify Marketplace.
-2. Create a cloro account and an API key at https://dashboard.cloro.dev/api-keys?utm_source=dify-plugins&utm_medium=byok. The free plan has up to 3,000 credits a month.
+2. Create a cloro account and an API key at https://dashboard.cloro.com/api-keys?utm_source=dify-plugins&utm_medium=byok. The free plan has up to 3,000 credits a month.
 3. In Dify, open **Tools**, select **cloro**, click **Authorize** and paste the API key. The plugin checks the key with `GET /v1/credits`, which costs no credits.
 4. Add the tools that you need to an agent, a chatflow or a workflow.
 
@@ -39,7 +39,7 @@ Contact: info@cloro.dev
 - Meta AI gives no answer to some "best X" product prompts. The Meta AI tool then stops with a cloro error, and a retry does not help.
 - **Include AI Overview** is a setting of the Google Search and Bing Search tools. Google and Bing do not show an AI Overview for all queries. When there is no AI Overview, the AI Overview text is empty.
 
-The credit counts are for the synchronous API, which these tools use. Source: [cloro pricing by provider](https://cloro.dev/docs/guides/providers?utm_source=dify-plugins&utm_medium=byok).
+The credit counts are for the synchronous API, which these tools use. Source: [cloro pricing by provider](https://cloro.com/docs/guides/providers?utm_source=dify-plugins&utm_medium=byok).
 
 ### Output
 
